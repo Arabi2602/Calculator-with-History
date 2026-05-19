@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1e1e2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.calculator-container {
+    display: flex;
+    gap: 20px;
+    background: #252538;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ক্যালকুলেটর ডিজাইন */
+.calculator {
+    width: 320px;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    background-color: #11111b;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    color: #00ffcc;
+    font-size: 2rem;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+/* বাটনগুলোর গ্রিড নিখুঁত করা হয়েছে */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 60px);
+    gap: 12px;
+}
+
+.btn {
+    width: 100%;
+    height: 100%;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    background: #313244;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #45475a;
+}
+
+.operator {
+    color: #ff9e64;
+    font-weight: bold;
+}
+
+.clear { color: #f7768e; }
+.delete { color: #e0af68; }
+
+/* ০ বাটনটি দুই ঘর জায়গা নিবে */
+.zero {
+    grid-column: span 2;
+}
+
+/* `=` বাটনটি একদম ডানদিকের কোণায় নিচের ২ টো রো জুড়ে থাকবে, ফলে কোনো ফাঁকা জায়গা থাকবে না */
+.equal {
+    background: #7aa2f7;
+    color: #111;
+    font-weight: bold;
+    grid-column: 4;
+    grid-row: 4 / span 2;
+    height: 100%;
+}
+.equal:hover { background: #b4befe; }
+
+/* হিস্ট্রি ডিজাইন */
+.history-panel {
+    width: 280px;
+    background: #1e1e2e;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #313244;
+    padding-bottom: 5px;
+    color: #7aa2f7;
+}
+
+#history-list {
+    list-style: none;
+    max-height: 270px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+#history-list li {
+    padding: 8px 5px;
+    border-bottom: 1px solid #252538;
+    font-size: 0.95rem;
+    color: #a6adc8;
+    word-break: break-all;
+}
+
+.clear-history {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f7768e;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.clear-history:hover { background: #e06c75; }
